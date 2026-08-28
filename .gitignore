@@ -1,0 +1,37 @@
+# Build artifacts
+build/
+*.uf2
+*.elf
+*.bin
+*.map
+*.hex
+*.dis
+
+# Pico SDK (stáhne se lokálně nebo v CI)
+pico-sdk/
+
+# Python
+venv/
+__pycache__/
+*.pyc
+
+# IDE
+.vscode/
+*.swp
+
+# Het68 legacy noise (do not commit)
+project.tar.gz
+adv_payloads.ndjson
+*.html
+*_files/
+dronetag.*
+CMakeLists.txt.bak
+archive.sh
+deep.sh
+setenv.sh
+README.txt
+TDM8.txt
+dronetag.py
+
+# OS
+.DS_Store

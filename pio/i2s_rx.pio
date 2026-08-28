@@ -1,0 +1,44 @@
+; I2S Receiver PIO Program
+.program i2s_rx
+
+.side_set 1
+
+wait 0 pin 0        side 0
+set x, 31           side 0
+left_channel_loop:
+in pins, 1          side 0
+jmp x-- left_channel_loop side 1
+
+wait 1 pin 0        side 0
+set x, 31           side 0
+right_channel_loop:
+in pins, 1          side 0
+jmp x-- right_channel_loop side 1
+
+push                side 0
+
+% c-sdk {
+#include "hardware/clocks.h"
+#include "hardware/gpio.h"
+
+static inline void i2s_rx_program_init(PIO pio, uint sm, uint offset, uint data_pin, uint ws_pin, uint sclk_pin, uint sample_rate) {
+    pio_gpio_init(pio, sclk_pin);
+    pio_gpio_init(pio, ws_pin);
+    pio_gpio_init(pio, data_pin);
+
+    pio_sm_set_consecutive_pindirs(pio, sm, sclk_pin, 1, true);
+    pio_sm_set_consecutive_pindirs(pio, sm, ws_pin, 1, true);
+    pio_sm_set_consecutive_pindirs(pio, sm, data_pin, 1, false);
+
+    pio_sm_config c = i2s_rx_program_get_default_config(offset);
+    sm_config_set_sideset_pins(&c, sclk_pin);
+    sm_config_set_in_pins(&c, data_pin);
+    sm_config_set_jmp_pin(&c, ws_pin);
+    sm_config_set_in_shift(&c, false, true, 32);
+    sm_config_set_fifo_join(&c, PIO_FIFO_JOIN_RX);
+
+    float div = (float)clock_get_hz(clk_sys) / (sample_rate * 32.0f * 2.0f);
+    sm_config_set_clkdiv(&c, div);
+    pio_sm_init(pio, sm, offset, &c);
+}
+%}

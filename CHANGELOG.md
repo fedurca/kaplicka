@@ -1,0 +1,18 @@
+# Changelog
+
+Všechny významné změny tohoto projektu jsou dokumentovány v tomto souboru.
+
+Formát vychází z [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/) a projekt dodržuje [Semantic Versioning](https://semver.org/lang/cs/).
+
+## [0.1.0] - 2026-08-28
+
+### Added
+
+- Firmware pro Waveshare RP2350-Relay-6CH-W: autonomní zvonění s vačkou a wind-up kalibrací
+- USB composite device: CDC (konfigurace/eventy) + UAC2 (1× I2S mikrofon @ 16 kHz)
+- Vzory zvonění: `POLEDNE`, `KLEKANI`, `UMR_MUZ`, `UMR_ZENA`, `TEST`
+- Persistace rozvrhu a kalibrace ve flash paměti
+- Pi Zero nástroje: `bell_recorder.py`, `sync_config.py`, `calibrate.py`
+- GitHub Actions build pro RP2350 (`pico2` board)
+
+[0.1.0]: https://github.com/fedurca/kaplicka/releases/tag/v0.1.0

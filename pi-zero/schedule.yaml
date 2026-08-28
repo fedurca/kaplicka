@@ -1,0 +1,12 @@
+cdc_port: /dev/ttyACM0
+
+calibration:
+  wind_up_count: 3
+  wind_up_interval_ms: 800
+  strike_interval_ms: 3000
+  pulse_ms: 200
+  record_duration_ms: 45000
+
+schedule:
+  - time: "12:00:00"
+    pattern: POLEDNE

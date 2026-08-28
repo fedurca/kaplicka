@@ -1,0 +1,4 @@
+cdc_port: /dev/ttyACM0
+alsa_device: plughw:CARD=Kaplicka,DEV=0
+record_dir: /var/lib/kaplicka/recordings
+sample_rate: 16000
