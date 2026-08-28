@@ -6,7 +6,7 @@ Firmware v C rozhoupává zvon vačkou na 12V motoru (přes autorelé a cyklova�
 
 [![Build](https://github.com/fedurca/kaplicka/actions/workflows/build.yml/badge.svg)](https://github.com/fedurca/kaplicka/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![SemVer](https://img.shields.io/badge/semver-0.1.0-green.svg)](https://semver.org)
+[![SemVer](https://img.shields.io/badge/semver-0.1.1-green.svg)](https://semver.org)
 
 ## Funkce
 
