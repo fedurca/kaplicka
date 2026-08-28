@@ -6,6 +6,11 @@ Formát vychází z [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/) a p
 
 ## [Unreleased]
 
+### Changed
+
+- CI: cache Arm toolchain, Pico SDK, picotool a ccache; build přes Ninja
+- CI: upgrade actions na Node 24 (checkout v5, upload-artifact v6, download-artifact v7, cache v5)
+
 ## [0.1.4] - 2026-08-28
 
 ### Fixed

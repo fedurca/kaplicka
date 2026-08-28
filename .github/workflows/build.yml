@@ -9,7 +9,6 @@ on:
     branches: [main]
   workflow_dispatch:
 
-# Kdyby stejný commit spustil víc běhů, nech jen poslední.
 concurrency:
   group: firmware-${{ github.workflow }}-${{ github.sha }}
   cancel-in-progress: true
@@ -17,12 +16,16 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  PICO_SDK_VERSION: '2.2.0'
+  TOOLCHAIN_NAME: arm-gnu-toolchain-13.3.rel1-x86_64-arm-none-eabi
+
 jobs:
   firmware:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Install build deps
         run: |
@@ -33,24 +36,65 @@ jobs:
             git \
             wget \
             xz-utils \
-            python3
+            python3 \
+            ninja-build \
+            ccache
+
+      - name: Cache Arm GNU Toolchain
+        id: cache-toolchain
+        uses: actions/cache@v5
+        with:
+          path: ${{ env.TOOLCHAIN_NAME }}
+          key: toolchain-${{ env.TOOLCHAIN_NAME }}
 
       - name: Install Arm GNU Toolchain
+        if: steps.cache-toolchain.outputs.cache-hit != 'true'
         run: |
-          TOOLCHAIN=arm-gnu-toolchain-13.3.rel1-x86_64-arm-none-eabi
-          URL="https://developer.arm.com/-/media/Files/downloads/gnu/13.3.rel1/binrel/${TOOLCHAIN}.tar.xz"
+          URL="https://developer.arm.com/-/media/Files/downloads/gnu/13.3.rel1/binrel/${{ env.TOOLCHAIN_NAME }}.tar.xz"
           wget -q "$URL" -O toolchain.tar.xz
           tar xf toolchain.tar.xz
-          echo "$PWD/${TOOLCHAIN}/bin" >> "$GITHUB_PATH"
+
+      - name: Add toolchain to PATH
+        run: echo "$GITHUB_WORKSPACE/${{ env.TOOLCHAIN_NAME }}/bin" >> "$GITHUB_PATH"
+
+      - name: Cache Pico SDK
+        id: cache-sdk
+        uses: actions/cache@v5
+        with:
+          path: pico-sdk
+          key: pico-sdk-${{ env.PICO_SDK_VERSION }}
 
       - name: Fetch Pico SDK
-        run: PICO_SDK_VERSION=2.2.0 bash scripts/fetch_pico_sdk.sh
+        if: steps.cache-sdk.outputs.cache-hit != 'true'
+        run: PICO_SDK_VERSION=${{ env.PICO_SDK_VERSION }} bash scripts/fetch_pico_sdk.sh
+
+      - name: Cache picotool (CMake ExternalProject)
+        uses: actions/cache@v5
+        with:
+          path: build/_deps
+          key: picotool-${{ env.PICO_SDK_VERSION }}-${{ hashFiles('CMakeLists.txt') }}
+          restore-keys: |
+            picotool-${{ env.PICO_SDK_VERSION }}-
+
+      - name: Cache ccache
+        uses: actions/cache@v5
+        with:
+          path: ~/.cache/ccache
+          key: ccache-${{ runner.os }}-${{ hashFiles('**/*.c', '**/*.h', 'CMakeLists.txt', 'pio/**') }}
+          restore-keys: |
+            ccache-${{ runner.os }}-
 
       - name: Configure
-        run: cmake -S . -B build -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_C_COMPILER_LAUNCHER=ccache \
+            -DCMAKE_CXX_COMPILER_LAUNCHER=ccache
 
       - name: Build
         run: cmake --build build -j"$(nproc)"
+
+      - name: ccache stats
+        run: ccache -s || true
 
       - name: Prepare versioned firmware
         run: |
@@ -61,7 +105,7 @@ jobs:
           echo "KAPLICKA_UF2_NAME=${UF2_NAME}" >> "$GITHUB_ENV"
 
       - name: Upload firmware artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: kaplicka-firmware-${{ github.sha }}
           path: |
@@ -78,7 +122,7 @@ jobs:
       contents: write
     steps:
       - name: Download firmware
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           name: kaplicka-firmware-${{ github.sha }}
 
