@@ -45,12 +45,21 @@ jobs:
       - name: Build
         run: cmake --build build -j"$(nproc)"
 
+      - name: Prepare versioned firmware
+        run: |
+          VERSION=$(tr -d ' \n\r' < VERSION)
+          BUILD_ID=$(date -u +%Y%m%d)
+          UF2_NAME="kaplicka-${VERSION}-${BUILD_ID}.uf2"
+          cp "build/kaplicka.uf2" "build/${UF2_NAME}"
+          echo "KAPLICKA_UF2_NAME=${UF2_NAME}" >> "$GITHUB_ENV"
+
       - name: Upload firmware artifact
         uses: actions/upload-artifact@v4
         with:
           name: kaplicka-firmware
           path: |
             build/kaplicka.uf2
+            build/kaplicka-*.uf2
             build/kaplicka.elf
           if-no-files-found: error
 
@@ -70,6 +79,7 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: |
+            kaplicka-*.uf2
             kaplicka.uf2
             kaplicka.elf
           generate_release_notes: true

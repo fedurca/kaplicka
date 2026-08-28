@@ -1,9 +1,6 @@
 #ifndef KAPLICKA_VERSION_H
 #define KAPLICKA_VERSION_H
 
-#define KAPLICKA_VERSION_MAJOR 0
-#define KAPLICKA_VERSION_MINOR 1
-#define KAPLICKA_VERSION_PATCH 1
-#define KAPLICKA_VERSION_STRING "0.1.1"
+#include "build_info.h"
 
 #endif

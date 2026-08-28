@@ -14,6 +14,18 @@ include(${PICO_SDK_PATH}/pico_sdk_init.cmake)
 project(kaplicka VERSION ${KAPLICKA_VERSION} LANGUAGES C CXX ASM)
 set(CMAKE_C_STANDARD 11)
 
+if(NOT KAPLICKA_BUILD_DATE)
+    string(TIMESTAMP KAPLICKA_BUILD_DATE "%Y-%m-%d" UTC)
+endif()
+if(NOT KAPLICKA_BUILD_ID)
+    string(TIMESTAMP KAPLICKA_BUILD_ID "%Y%m%d" UTC)
+endif()
+
+configure_file(
+    ${CMAKE_CURRENT_LIST_DIR}/cmake/build_info.h.in
+    ${CMAKE_CURRENT_BINARY_DIR}/generated/build_info.h
+)
+
 pico_sdk_init()
 
 add_executable(kaplicka
@@ -27,14 +39,18 @@ add_executable(kaplicka
     src/scheduler.c
     src/i2s_capture.c
     src/audio_usb.c
+    src/debug.c
+    src/rgb_led.c
 )
 
 target_include_directories(kaplicka PRIVATE
     ${CMAKE_CURRENT_LIST_DIR}
     ${CMAKE_CURRENT_LIST_DIR}/include
+    ${CMAKE_CURRENT_BINARY_DIR}/generated
 )
 
 pico_generate_pio_header(kaplicka ${CMAKE_CURRENT_LIST_DIR}/pio/i2s_rx.pio)
+pico_generate_pio_header(kaplicka ${CMAKE_CURRENT_LIST_DIR}/pio/ws2812.pio)
 
 target_link_libraries(kaplicka PRIVATE
     pico_stdlib

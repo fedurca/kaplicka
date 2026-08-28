@@ -1,6 +1,6 @@
 Zapojení na RP2350
 
-GP0 = WS modrý
+GP4 = WS modrý (GP0 = onboard RGB LED – nepoužívat pro I2S)
 GP1 = SCLK hnědý
 GND = společná zem
 GP2 = DOUT1 (mic 1+2)

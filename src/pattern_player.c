@@ -49,8 +49,34 @@ static void load_segment(void) {
     (void)pause_ms;
 }
 
+static const char *state_name(pp_state_t s) {
+    switch (s) {
+    case PP_IDLE: return "idle";
+    case PP_WINDUP: return "windup";
+    case PP_STRIKE: return "strike";
+    case PP_WAIT: return "wait";
+    default: return "unknown";
+    }
+}
+
 bool pattern_player_busy(void) {
     return state != PP_IDLE;
+}
+
+const char *pattern_player_state_name(void) {
+    return state_name(state);
+}
+
+pattern_id_t pattern_player_active_pattern(void) {
+    return state == PP_IDLE ? PATTERN_COUNT : active_pattern;
+}
+
+uint32_t pattern_player_seq_id(void) {
+    return seq_id;
+}
+
+uint8_t pattern_player_strike_num(void) {
+    return total_strike_num;
 }
 
 bool pattern_player_start(pattern_id_t pattern) {

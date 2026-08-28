@@ -6,7 +6,7 @@ Firmware v C rozhoupává zvon vačkou na 12V motoru (přes autorelé a cyklova�
 
 [![Build](https://github.com/fedurca/kaplicka/actions/workflows/build.yml/badge.svg)](https://github.com/fedurca/kaplicka/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![SemVer](https://img.shields.io/badge/semver-0.1.1-green.svg)](https://semver.org)
+[![SemVer](https://img.shields.io/badge/semver-0.1.2-green.svg)](https://semver.org)
 
 ## Funkce
 
@@ -32,13 +32,13 @@ cmake -S . -B build -G "Unix Makefiles"
 cmake --build build -j
 ```
 
-Výstup: `build/kaplicka.uf2`
+Výstup: `build/kaplicka.uf2` (release navíc `kaplicka-<verze>-<YYYYMMDD>.uf2`)
 
 Požadavky: `gcc-arm-none-eabi`, `cmake`, `make`.
 
 ### Flash
 
-Na RP2350: BOOT + RESET → zkopírovat `kaplicka.uf2` na disk `RPI-RP2`.
+Na RP2350: BOOT + RESET → zkopírovat `kaplicka.uf2` na disk `RPI-RP2`. Po startu onboard RGB LED cykluje barvy (rychleji při zvonění).
 
 ## CDC příkazy
 
@@ -49,6 +49,8 @@ Na RP2350: BOOT + RESET → zkopírovat `kaplicka.uf2` na disk `RPI-RP2`.
 | `INTERVAL <ms>` | Interval mezi údery (typicky 3000) |
 | `ADD HH:MM:SS PATTERN` | Přidat zvonění do rozvrhu |
 | `PLAY TEST` | Okamžitě spustit vzor |
+| `DEBUG` | Výpis runtime stavu (verze, uptime, player, USB) |
+| `DEBUG ON` / `DEBUG OFF` | Periodický debug výpis každých 10 s |
 | `SAVE` / `LOAD` | Uložit / načíst flash |
 | `STATUS` | Výpis stavu |
 

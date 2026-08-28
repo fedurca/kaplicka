@@ -1,9 +1,10 @@
 #include "protocol.h"
 #include "config_store.h"
+#include "debug.h"
 #include "pattern_player.h"
 #include "patterns.h"
 #include "kaplicka.h"
-#include "version.h"
+#include "build_info.h"
 #include "tusb.h"
 #include <stdio.h>
 #include <string.h>
@@ -91,9 +92,18 @@ static void handle_line(char *line) {
         protocol_emit(config_save() ? "OK SAVE" : "ERR SAVE");
     } else if (strcmp(line, "LOAD") == 0) {
         protocol_emit(config_load() ? "OK LOAD" : "ERR LOAD");
+    } else if (strcmp(line, "DEBUG") == 0) {
+        debug_dump();
+    } else if (strcmp(line, "DEBUG ON") == 0) {
+        debug_set_periodic(true);
+        protocol_emit("OK DEBUG ON");
+    } else if (strcmp(line, "DEBUG OFF") == 0) {
+        debug_set_periodic(false);
+        protocol_emit("OK DEBUG OFF");
     } else if (strcmp(line, "STATUS") == 0) {
-        protocol_emit("STATUS version=%s time=%lld windup=%u interval=%u pulse=%u schedule=%u",
-                        KAPLICKA_VERSION_STRING, (long long)config_now_unix(), cfg->wind_up_count,
+        protocol_emit("STATUS version=%s build=%s build_id=%s time=%lld windup=%u interval=%u pulse=%u schedule=%u",
+                        KAPLICKA_VERSION_STRING, KAPLICKA_BUILD_DATE, KAPLICKA_BUILD_ID,
+                        (long long)config_now_unix(), cfg->wind_up_count,
                         cfg->strike_interval_ms, cfg->pulse_ms, cfg->schedule_count);
         for (uint8_t i = 0; i < cfg->schedule_count; i++) {
             schedule_entry_t *e = &cfg->schedule[i];
