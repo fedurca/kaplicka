@@ -17,16 +17,23 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install ARM toolchain and build deps
+      - name: Install build deps
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             build-essential \
-            gcc-arm-none-eabi \
-            g++-arm-none-eabi \
-            libnewlib-arm-none-eabi \
             cmake \
-            git
+            git \
+            wget \
+            xz-utils
+
+      - name: Install Arm GNU Toolchain
+        run: |
+          TOOLCHAIN=arm-gnu-toolchain-13.3.rel1-x86_64-arm-none-eabi
+          URL="https://developer.arm.com/-/media/Files/downloads/gnu/13.3.rel1/binrel/${TOOLCHAIN}.tar.xz"
+          wget -q "$URL" -O toolchain.tar.xz
+          tar xf toolchain.tar.xz
+          echo "$PWD/${TOOLCHAIN}/bin" >> "$GITHUB_PATH"
 
       - name: Fetch Pico SDK
         run: PICO_SDK_VERSION=2.1.1 bash scripts/fetch_pico_sdk.sh
