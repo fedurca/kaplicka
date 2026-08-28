@@ -4,6 +4,23 @@ Všechny významné změny tohoto projektu jsou dokumentovány v tomto souboru.
 
 Formát vychází z [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/) a projekt dodržuje [Semantic Versioning](https://semver.org/lang/cs/).
 
+## [Unreleased]
+
+## [0.1.4] - 2026-08-28
+
+### Fixed
+
+- Správné GPIO dle Waveshare DEV_Config: REL1=GPIO26, RGB=GPIO36 (+ `pio_set_gpio_base(16)`)
+- WS2812 WRGB formát a timing z vendor demo
+
+### Added
+
+- Příkazy `RELAY` / `CLICK` pro okamžitý test relé vačky
+
+### Changed
+
+- CI: release build jen na push tagu `v*.*.*`, ne duplicitně na `main` + tag
+
 ## [0.1.3] - 2026-08-28
 
 ### Fixed
@@ -42,6 +59,7 @@ Formát vychází z [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/) a p
 - Pi Zero nástroje: `bell_recorder.py`, `sync_config.py`, `calibrate.py`
 - GitHub Actions build pro RP2350 (`pico2` board)
 
+[0.1.4]: https://github.com/fedurca/kaplicka/releases/tag/v0.1.4
 [0.1.3]: https://github.com/fedurca/kaplicka/releases/tag/v0.1.3
 [0.1.2]: https://github.com/fedurca/kaplicka/releases/tag/v0.1.2
 [0.1.1]: https://github.com/fedurca/kaplicka/releases/tag/v0.1.1

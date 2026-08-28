@@ -4,6 +4,7 @@
 #include "log.h"
 #include "pattern_player.h"
 #include "patterns.h"
+#include "relay.h"
 #include "rgb_led.h"
 #include "pico/time.h"
 #include "tusb.h"
@@ -19,7 +20,7 @@ void debug_init(void) {
     log_printf("=== Kaplicka %s (%s) ===", KAPLICKA_VERSION_STRING, KAPLICKA_BUILD_DATE);
     log_printf("build_id=%s", KAPLICKA_BUILD_ID);
     log_printf("INFO Open USB serial (CDC), 115200 baud, DTR on (screen/minicom)");
-    log_printf("INFO Commands: STATUS | DEBUG | PING | PLAY TEST");
+    log_printf("INFO Commands: STATUS | DEBUG | PING | RELAY | PLAY TEST");
 }
 
 void debug_dump(void) {
@@ -34,10 +35,11 @@ void debug_dump(void) {
     log_printf("DEBUG time=%lld synced=%s schedule=%u pulse=%u windup=%u interval=%u",
                (long long)now, time_synced ? "yes" : "no", cfg->schedule_count,
                cfg->pulse_ms, cfg->wind_up_count, cfg->strike_interval_ms);
-    log_printf("DEBUG usb=%s cdc=%s rgb=%s player=%s pattern=%s seq=%u strike=%u",
+    log_printf("DEBUG usb=%s cdc=%s rgb=%s relay_pin=%u player=%s pattern=%s seq=%u strike=%u",
                tud_mounted() ? "up" : "down",
                tud_cdc_connected() ? "up" : "down",
-               rgb_led_ready() ? "up" : "down",
+               rgb_led_ready() ? "ok" : "fail",
+               relay_pin(),
                pattern_player_state_name(),
                pattern_player_busy() ? pattern_name(pattern_player_active_pattern()) : "-",
                pattern_player_seq_id(), pattern_player_strike_num());
@@ -63,10 +65,11 @@ void debug_tick(void) {
         return;
     }
 
-    log_printf("HEARTBEAT uptime=%llu player=%s rgb=%s cdc=%s",
+    log_printf("HEARTBEAT uptime=%llu player=%s rgb=%s relay=%u cdc=%s",
                (unsigned long long)(time_us_64() / 1000000ULL),
                pattern_player_state_name(),
                rgb_led_ready() ? "ok" : "fail",
+               relay_pin(),
                tud_cdc_connected() ? "up" : "down");
     next_heartbeat = delayed_by_ms(get_absolute_time(), 5000);
 }

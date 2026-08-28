@@ -1,6 +1,12 @@
-Zapojení na RP2350
+Zapojení na RP2350-Relay-6CH-W
 
-GP4 = WS modrý (GP0 = onboard RGB LED – nepoužívat pro I2S)
+Relé vačky: **REL1** = GPIO26 (CH1 na desce)
+Ostatní relé: CH2–CH6 = GPIO27–31
+
+Onboard RGB LED: GPIO36 (ne GP0)
+
+I2S mikrofon ICS-43434:
+GP4 = WS modrý
 GP1 = SCLK hnědý
 GND = společná zem
 GP2 = DOUT1 (mic 1+2)

@@ -16,12 +16,12 @@ int main(void) {
     log_init();
 
     relay_init();
-    log_stage("relay");
+    log_printf("INIT relay OK pin=%u (REL1)", RELAY_BELL_PIN);
 
     if (!rgb_led_init()) {
-        log_stage("rgb FAIL");
+        log_printf("INIT rgb FAIL pin=%u", PIN_RGB_LED);
     } else {
-        log_stage("rgb OK");
+        log_printf("INIT rgb OK pin=%u", PIN_RGB_LED);
     }
 
     config_load();

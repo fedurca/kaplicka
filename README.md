@@ -6,7 +6,7 @@ Firmware v C rozhoupává zvon vačkou na 12V motoru (přes autorelé a cyklova�
 
 [![Build](https://github.com/fedurca/kaplicka/actions/workflows/build.yml/badge.svg)](https://github.com/fedurca/kaplicka/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![SemVer](https://img.shields.io/badge/semver-0.1.3-green.svg)](https://semver.org)
+[![SemVer](https://img.shields.io/badge/semver-0.1.4-green.svg)](https://semver.org)
 
 ## Funkce
 
@@ -59,6 +59,7 @@ V `screen` uvidíš `HEARTBEAT` každých 5 s. Příkazy: `PING`, `STATUS`, `DEB
 | `ADD HH:MM:SS PATTERN` | Přidat zvonění do rozvrhu |
 | `PLAY TEST` | Okamžitě spustit vzor |
 | `PING` | Test spojení (`PONG uptime=...`) |
+| `RELAY` / `CLICK` | Jednorázové sepnutí REL1 (vačka) |
 | `DEBUG` | Výpis runtime stavu (verze, uptime, player, USB, RGB) |
 | `DEBUG ON` / `DEBUG OFF` | Periodický debug výpis každých 10 s |
 | `SAVE` / `LOAD` | Uložit / načíst flash |
@@ -80,6 +81,27 @@ Systemd unit: [`pi-zero/kaplicka-recorder.service`](pi-zero/kaplicka-recorder.se
 ## Verzování
 
 Projekt používá [Semantic Versioning](https://semver.org/). Aktuální verze je v souboru [`VERSION`](VERSION), historie v [`CHANGELOG.md`](CHANGELOG.md).
+
+### Release (tag na main, jeden CI build)
+
+GitHub Actions build **release spouští jen push tagu** `v*.*.*` (ne každý push na `main`). Tag vždy ukazuje na commit na `main`.
+
+```bash
+# 1. bump VERSION + CHANGELOG, commit na main
+git push origin main
+
+# 2. tag na stejný commit a push tagu → 1× build + GitHub Release
+git tag -a v0.1.4 -m "Release v0.1.4"
+git push origin v0.1.4
+```
+
+Nebo v jednom kroku (pořád jeden CI běh):
+
+```bash
+git push origin main v0.1.4
+```
+
+CI na PR do `main` běží pořád pro kontrolu před mergem. Ruční build: Actions → Build → Run workflow.
 
 ## Zapojení
 

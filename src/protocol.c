@@ -4,6 +4,7 @@
 #include "log.h"
 #include "pattern_player.h"
 #include "patterns.h"
+#include "relay.h"
 #include "kaplicka.h"
 #include "build_info.h"
 #include "tusb.h"
@@ -103,6 +104,9 @@ static void handle_line(char *line) {
     } else if (strcmp(line, "PING") == 0) {
         protocol_emit("PONG uptime=%llu",
                       (unsigned long long)(time_us_64() / 1000000ULL));
+    } else if (strcmp(line, "RELAY") == 0 || strcmp(line, "CLICK") == 0) {
+        relay_pulse(cfg->pulse_ms);
+        protocol_emit("OK RELAY pin=%u ms=%u", relay_pin(), cfg->pulse_ms);
     } else if (strcmp(line, "DEBUG") == 0) {
         debug_dump();
     } else if (strcmp(line, "DEBUG ON") == 0) {
