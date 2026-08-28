@@ -11,7 +11,7 @@ if(NOT PICO_SDK_PATH)
 endif()
 include(${PICO_SDK_PATH}/pico_sdk_init.cmake)
 
-project(kaplicka VERSION ${KAPLICKA_VERSION} LANGUAGES C ASM)
+project(kaplicka VERSION ${KAPLICKA_VERSION} LANGUAGES C CXX ASM)
 set(CMAKE_C_STANDARD 11)
 
 pico_sdk_init()
