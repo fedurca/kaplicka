@@ -6,10 +6,18 @@ Formát vychází z [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/) a p
 
 ## [Unreleased]
 
+## [0.1.5] - 2026-08-28
+
+### Fixed
+
+- Build pro **RP2350B** (`waveshare_rp2350_relay_6ch` board header) místo `pico2` (RP2350A) — GPIO/PIO teď odpovídají Waveshare desce
+- Onboard RGB LED na **GPIO0** (RGB_CTRL dle schématu), ne GPIO36 z externího demo
+- WS2812 standardní GRB formát (800 kHz)
+
 ### Changed
 
-- CI: cache Arm toolchain, Pico SDK, picotool a ccache; build přes Ninja
-- CI: upgrade actions na Node 24 (checkout v5, upload-artifact v6, download-artifact v7, cache v5)
+- I2S mikrofon vypnutý ve výchozím buildu (`KAPLICKA_ENABLE_I2S=0`) dokud není zapojen
+- HEARTBEAT/DEBUG ukazuje `relay_level=` a log při `RELAY`/`CLICK` pulzu
 
 ## [0.1.4] - 2026-08-28
 

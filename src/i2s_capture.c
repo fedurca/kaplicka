@@ -3,9 +3,12 @@
 #include "hardware/dma.h"
 #include "hardware/pio.h"
 #include "i2s_rx.pio.h"
+#include <string.h>
 
 #define SAMPLES_PER_MS (AUDIO_SAMPLE_RATE / 1000)
 #define CAPTURE_BUFFER_SAMPLES (SAMPLES_PER_MS * 2)
+
+#if KAPLICKA_ENABLE_I2S
 
 static int32_t capture_buf[CAPTURE_BUFFER_SAMPLES];
 static int dma_chan;
@@ -31,12 +34,22 @@ void i2s_capture_init(void) {
 }
 
 int16_t i2s_capture_sample(void) {
-    /* Left channel sample from latest buffer word (mono mic on left) */
     static uint32_t idx;
     int32_t raw = capture_buf[idx % CAPTURE_BUFFER_SAMPLES];
     idx = (idx + 1) % CAPTURE_BUFFER_SAMPLES;
     return (int16_t)(raw >> 16);
 }
+
+#else
+
+void i2s_capture_init(void) {
+}
+
+int16_t i2s_capture_sample(void) {
+    return 0;
+}
+
+#endif
 
 void i2s_capture_fill_usb(int16_t *out, size_t count) {
     for (size_t i = 0; i < count; i++) {

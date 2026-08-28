@@ -16,12 +16,12 @@ int main(void) {
     log_init();
 
     relay_init();
-    log_printf("INIT relay OK pin=%u (REL1)", RELAY_BELL_PIN);
+    log_printf("INIT relay OK pin=%u (REL1) level=%d", RELAY_BELL_PIN, relay_level());
 
     if (!rgb_led_init()) {
         log_printf("INIT rgb FAIL pin=%u", PIN_RGB_LED);
     } else {
-        log_printf("INIT rgb OK pin=%u", PIN_RGB_LED);
+        log_printf("INIT rgb OK pin=%u (onboard WS2812)", PIN_RGB_LED);
     }
 
     config_load();
@@ -35,8 +35,12 @@ int main(void) {
 
     debug_init();
 
+#if KAPLICKA_ENABLE_I2S
     i2s_capture_init();
     log_stage("i2s");
+#else
+    log_printf("INIT i2s skipped (no mic wired, KAPLICKA_ENABLE_I2S=0)");
+#endif
 
     audio_usb_init();
     log_stage("audio");

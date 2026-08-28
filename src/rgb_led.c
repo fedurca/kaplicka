@@ -80,16 +80,12 @@ bool rgb_led_init(void) {
     rgb_ready = false;
     rgb_pio = pio1;
 
-    if (pio_set_gpio_base(rgb_pio, PIN_RGB_LED_PIO_BASE) != 0) {
-        return false;
-    }
-
     if (!pio_claim_free_sm_and_add_program_for_gpio_range(&ws2812_program, &rgb_pio, &rgb_sm,
                                                           &rgb_offset, PIN_RGB_LED, 1, false)) {
         return false;
     }
 
-    ws2812_program_init(rgb_pio, rgb_sm, rgb_offset, PIN_RGB_LED, 800000, true);
+    ws2812_program_init(rgb_pio, rgb_sm, rgb_offset, PIN_RGB_LED, 800000, false);
     rgb_ready = true;
     boot_self_test();
     next_update = delayed_by_ms(get_absolute_time(), RGB_LED_CYCLE_MS);
