@@ -25,7 +25,8 @@ jobs:
             cmake \
             git \
             wget \
-            xz-utils
+            xz-utils \
+            python3
 
       - name: Install Arm GNU Toolchain
         run: |
