@@ -6,7 +6,7 @@ Firmware v C rozhoupává zvon vačkou na 12V motoru (přes autorelé a cyklova�
 
 [![Build](https://github.com/fedurca/kaplicka/actions/workflows/build.yml/badge.svg)](https://github.com/fedurca/kaplicka/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![SemVer](https://img.shields.io/badge/semver-0.1.2-green.svg)](https://semver.org)
+[![SemVer](https://img.shields.io/badge/semver-0.1.3-green.svg)](https://semver.org)
 
 ## Funkce
 
@@ -38,7 +38,16 @@ Požadavky: `gcc-arm-none-eabi`, `cmake`, `make`.
 
 ### Flash
 
-Na RP2350: BOOT + RESET → zkopírovat `kaplicka.uf2` na disk `RPI-RP2`. Po startu onboard RGB LED cykluje barvy (rychleji při zvonění).
+Na RP2350: BOOT + RESET → zkopírovat `kaplicka.uf2` na disk `RPI-RP2`. Po startu onboard RGB LED krátce blikne R→G→B a pak cykluje barvy.
+
+Debug výstup jde přes **USB CDC** (ne UART na GP0 – ten je RGB LED):
+
+```bash
+ls /dev/cu.usbmodem*
+screen /dev/cu.usbmodem14101 115200
+```
+
+V `screen` uvidíš `HEARTBEAT` každých 5 s. Příkazy: `PING`, `STATUS`, `DEBUG`, `PLAY TEST`.
 
 ## CDC příkazy
 
@@ -49,7 +58,8 @@ Na RP2350: BOOT + RESET → zkopírovat `kaplicka.uf2` na disk `RPI-RP2`. Po sta
 | `INTERVAL <ms>` | Interval mezi údery (typicky 3000) |
 | `ADD HH:MM:SS PATTERN` | Přidat zvonění do rozvrhu |
 | `PLAY TEST` | Okamžitě spustit vzor |
-| `DEBUG` | Výpis runtime stavu (verze, uptime, player, USB) |
+| `PING` | Test spojení (`PONG uptime=...`) |
+| `DEBUG` | Výpis runtime stavu (verze, uptime, player, USB, RGB) |
 | `DEBUG ON` / `DEBUG OFF` | Periodický debug výpis každých 10 s |
 | `SAVE` / `LOAD` | Uložit / načíst flash |
 | `STATUS` | Výpis stavu |

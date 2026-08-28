@@ -4,6 +4,18 @@ Všechny významné změny tohoto projektu jsou dokumentovány v tomto souboru.
 
 Formát vychází z [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/) a projekt dodržuje [Semantic Versioning](https://semver.org/lang/cs/).
 
+## [0.1.3] - 2026-08-28
+
+### Fixed
+
+- Debug přes USB CDC místo UART na GP0 (kolidoval s onboard RGB LED)
+- RGB LED init přes `pio_claim_*`, boot self-test R→G→B
+
+### Added
+
+- Fronta logů + `HEARTBEAT` každých 5 s, init stage zprávy (`INIT rgb OK`, …)
+- Příkaz `PING`, lepší `DEBUG` výpis včetně stavu RGB
+
 ## [0.1.2] - 2026-08-28
 
 ### Added
@@ -30,6 +42,7 @@ Formát vychází z [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/) a p
 - Pi Zero nástroje: `bell_recorder.py`, `sync_config.py`, `calibrate.py`
 - GitHub Actions build pro RP2350 (`pico2` board)
 
+[0.1.3]: https://github.com/fedurca/kaplicka/releases/tag/v0.1.3
 [0.1.2]: https://github.com/fedurca/kaplicka/releases/tag/v0.1.2
 [0.1.1]: https://github.com/fedurca/kaplicka/releases/tag/v0.1.1
 [0.1.0]: https://github.com/fedurca/kaplicka/releases/tag/v0.1.0

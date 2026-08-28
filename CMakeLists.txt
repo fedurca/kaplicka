@@ -40,6 +40,7 @@ add_executable(kaplicka
     src/i2s_capture.c
     src/audio_usb.c
     src/debug.c
+    src/log.c
     src/rgb_led.c
 )
 
@@ -69,5 +70,5 @@ target_compile_definitions(kaplicka PRIVATE
 )
 
 pico_enable_stdio_usb(kaplicka 0)
-pico_enable_stdio_uart(kaplicka 1)
+pico_enable_stdio_uart(kaplicka 0)
 pico_add_extra_outputs(kaplicka)

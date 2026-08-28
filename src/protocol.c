@@ -1,6 +1,7 @@
 #include "protocol.h"
 #include "config_store.h"
 #include "debug.h"
+#include "log.h"
 #include "pattern_player.h"
 #include "patterns.h"
 #include "kaplicka.h"
@@ -10,14 +11,18 @@
 #include <string.h>
 #include <stdlib.h>
 #include <stdarg.h>
+#include "pico/time.h"
 
 static char line_buf[128];
 static size_t line_len;
 
 static void protocol_write(const char *msg) {
-    if (!tud_cdc_connected()) return;
-    tud_cdc_write_str(msg);
-    tud_cdc_write_flush();
+    if (tud_cdc_connected()) {
+        tud_cdc_write_str(msg);
+        tud_cdc_write_flush();
+        return;
+    }
+    log_printf("REPLY %s", msg);
 }
 
 void protocol_emit(const char *fmt, ...) {
@@ -27,7 +32,10 @@ void protocol_emit(const char *fmt, ...) {
     vsnprintf(buf, sizeof(buf), fmt, ap);
     va_end(ap);
     protocol_write(buf);
-    protocol_write("\n");
+    if (tud_cdc_connected()) {
+        tud_cdc_write_str("\r\n");
+        tud_cdc_write_flush();
+    }
 }
 
 void protocol_emit_sequence_start(pattern_id_t pattern, uint32_t seq_id, uint32_t duration_ms) {
@@ -92,6 +100,9 @@ static void handle_line(char *line) {
         protocol_emit(config_save() ? "OK SAVE" : "ERR SAVE");
     } else if (strcmp(line, "LOAD") == 0) {
         protocol_emit(config_load() ? "OK LOAD" : "ERR LOAD");
+    } else if (strcmp(line, "PING") == 0) {
+        protocol_emit("PONG uptime=%llu",
+                      (unsigned long long)(time_us_64() / 1000000ULL));
     } else if (strcmp(line, "DEBUG") == 0) {
         debug_dump();
     } else if (strcmp(line, "DEBUG ON") == 0) {

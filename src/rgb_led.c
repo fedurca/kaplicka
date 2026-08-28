@@ -5,12 +5,17 @@
 #include "pico/time.h"
 #include "ws2812.pio.h"
 
-static PIO rgb_pio = pio1;
+static PIO rgb_pio;
 static uint rgb_sm;
 static uint rgb_offset;
+static bool rgb_ready;
 static absolute_time_t next_update;
 
 static void put_pixel(uint8_t r, uint8_t g, uint8_t b) {
+    if (!rgb_ready) {
+        return;
+    }
+
     r = (uint8_t)((uint16_t)r * RGB_LED_BRIGHTNESS / 255u);
     g = (uint8_t)((uint16_t)g * RGB_LED_BRIGHTNESS / 255u);
     b = (uint8_t)((uint16_t)b * RGB_LED_BRIGHTNESS / 255u);
@@ -57,14 +62,39 @@ static void wheel_color(uint16_t step, uint8_t *r, uint8_t *g, uint8_t *b) {
     }
 }
 
-void rgb_led_init(void) {
-    rgb_offset = pio_add_program(rgb_pio, &ws2812_program);
+static void boot_self_test(void) {
+    put_pixel(32, 0, 0);
+    sleep_ms(120);
+    put_pixel(0, 32, 0);
+    sleep_ms(120);
+    put_pixel(0, 0, 32);
+    sleep_ms(120);
+}
+
+bool rgb_led_ready(void) {
+    return rgb_ready;
+}
+
+bool rgb_led_init(void) {
+    rgb_ready = false;
+
+    if (!pio_claim_free_sm_and_add_program_for_gpio_range(&ws2812_program, &rgb_pio, &rgb_sm,
+                                                          &rgb_offset, PIN_RGB_LED, 1, false)) {
+        return false;
+    }
+
     ws2812_program_init(rgb_pio, rgb_sm, rgb_offset, PIN_RGB_LED, 800000, false);
-    put_pixel(0, 8, 0);
+    rgb_ready = true;
+    boot_self_test();
     next_update = delayed_by_ms(get_absolute_time(), RGB_LED_CYCLE_MS);
+    return true;
 }
 
 void rgb_led_tick(void) {
+    if (!rgb_ready) {
+        return;
+    }
+
     if (absolute_time_diff_us(get_absolute_time(), next_update) > 0) {
         return;
     }

@@ -6,7 +6,7 @@
 
 // Onboard WS2812 (RGB_CTRL = GPIO0 dle Waveshare schématu)
 #define PIN_RGB_LED 0
-#define RGB_LED_BRIGHTNESS 32
+#define RGB_LED_BRIGHTNESS 64
 #define RGB_LED_CYCLE_MS 50
 #define RGB_LED_BUSY_CYCLE_MS 20
 

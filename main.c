@@ -3,6 +3,7 @@
 #include "config_store.h"
 #include "debug.h"
 #include "i2s_capture.h"
+#include "log.h"
 #include "pattern_player.h"
 #include "protocol.h"
 #include "relay.h"
@@ -12,20 +13,39 @@
 #include "tusb.h"
 
 int main(void) {
-    stdio_uart_init();
-    debug_init();
+    log_init();
 
     relay_init();
-    rgb_led_init();
+    log_stage("relay");
+
+    if (!rgb_led_init()) {
+        log_stage("rgb FAIL");
+    } else {
+        log_stage("rgb OK");
+    }
+
     config_load();
+    log_stage("config");
+
     scheduler_init();
-    i2s_capture_init();
-    audio_usb_init();
+    log_stage("scheduler");
 
     tusb_init();
+    log_stage("usb");
+
+    debug_init();
+
+    i2s_capture_init();
+    log_stage("i2s");
+
+    audio_usb_init();
+    log_stage("audio");
+
+    log_stage("ready");
 
     while (true) {
         tud_task();
+        log_flush();
         protocol_poll();
         debug_tick();
         rgb_led_tick();
