@@ -36,7 +36,7 @@ jobs:
           echo "$PWD/${TOOLCHAIN}/bin" >> "$GITHUB_PATH"
 
       - name: Fetch Pico SDK
-        run: PICO_SDK_VERSION=2.1.1 bash scripts/fetch_pico_sdk.sh
+        run: PICO_SDK_VERSION=2.2.0 bash scripts/fetch_pico_sdk.sh
 
       - name: Configure
         run: cmake -S . -B build -G "Unix Makefiles" -DCMAKE_BUILD_TYPE=Release

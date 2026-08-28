@@ -2,7 +2,7 @@
 # Stáhne Raspberry Pi Pico SDK do ./pico-sdk (pokud chybí)
 set -euo pipefail
 
-SDK_VERSION="${PICO_SDK_VERSION:-2.1.1}"
+SDK_VERSION="${PICO_SDK_VERSION:-2.2.0}"
 SDK_DIR="$(cd "$(dirname "$0")/.." && pwd)/pico-sdk"
 
 if [[ -f "${SDK_DIR}/pico_sdk_init.cmake" ]]; then
