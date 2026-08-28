@@ -47,7 +47,7 @@ static void handle_line(char *line) {
     kaplicka_config_t *cfg = config_get();
 
     if (strncmp(line, "TIME ", 5) == 0) {
-        config_sync_time(atoll(line + 5));
+        config_sync_time(strtoll(line + 5, NULL, 10));
         protocol_emit("OK TIME");
     } else if (strncmp(line, "PULSE ", 6) == 0) {
         cfg->pulse_ms = (uint32_t)atoi(line + 6);

@@ -11,7 +11,7 @@ if [[ -f "${SDK_DIR}/pico_sdk_init.cmake" ]]; then
 fi
 
 echo "Cloning pico-sdk ${SDK_VERSION}..."
-git clone --depth 1 --branch "${SDK_VERSION}" https://github.com/raspberrypi/pico-sdk.git "${SDK_DIR}"
-git -C "${SDK_DIR}" submodule update --init --recursive
+git clone --branch "${SDK_VERSION}" --recurse-submodules --depth 1 \
+  https://github.com/raspberrypi/pico-sdk.git "${SDK_DIR}"
 
 echo "Pico SDK ready."
