@@ -68,6 +68,7 @@ target_compile_definitions(kaplicka PRIVATE
     CFG_TUSB_MCU=OPT_MCU_RP2040
     BOARD_TUD_RHPORT=0
     KAPLICKA_VERSION="${KAPLICKA_VERSION}"
+    PICO_PIO_USE_GPIO_BASE=1
 )
 
 pico_enable_stdio_usb(kaplicka 0)

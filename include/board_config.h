@@ -11,11 +11,12 @@
 #define RELAY_BELL_PIN RELAY1_PIN
 #define RELAY_ACTIVE_HIGH 1
 
-// Onboard WS2812 (RGB_CTRL) — schéma Waveshare: GPIO0
-#define PIN_RGB_LED 0
-#define RGB_LED_BRIGHTNESS 64
-#define RGB_LED_CYCLE_MS 50
-#define RGB_LED_BUSY_CYCLE_MS 20
+// Onboard WS2812 — Waveshare „Onboard RGB LED Test Demo“: GPIO36 + pio_set_gpio_base(16), WRGB
+#define PIN_RGB_LED 36
+#define PIN_RGB_LED_PIO_BASE 16
+#define RGB_LED_BRIGHTNESS 128
+#define RGB_LED_CYCLE_MS 500
+#define RGB_LED_BUSY_CYCLE_MS 150
 
 // I2S mikrofon ICS-43434 — zapni až po zapojení (viz wiring_and_bom.md)
 #ifndef KAPLICKA_ENABLE_I2S

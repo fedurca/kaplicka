@@ -21,7 +21,8 @@ int main(void) {
     if (!rgb_led_init()) {
         log_printf("INIT rgb FAIL pin=%u", PIN_RGB_LED);
     } else {
-        log_printf("INIT rgb OK pin=%u (onboard WS2812)", PIN_RGB_LED);
+        log_printf("INIT rgb OK pin=%u pio_base=%u (Waveshare WS2812 demo)", PIN_RGB_LED,
+                   PIN_RGB_LED_PIO_BASE);
     }
 
     config_load();

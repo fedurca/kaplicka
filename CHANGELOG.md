@@ -6,6 +6,14 @@ Formát vychází z [Keep a Changelog](https://keepachangelog.com/cs/1.1.0/) a p
 
 ## [Unreleased]
 
+## [0.1.6] - 2026-08-28
+
+### Fixed
+
+- RGB LED podle Waveshare **Onboard RGB LED Test Demo**: GPIO36, `pio_set_gpio_base(16)`, WRGB timing
+- Cyklování R → G → B každých **500 ms** (150 ms při přehrávání vzoru)
+- `PICO_PIO_USE_GPIO_BASE=1` pro správné PIO mapování pinů >31 na RP2350B
+
 ## [0.1.5] - 2026-08-28
 
 ### Fixed

@@ -6,7 +6,7 @@ Firmware v C rozhoupává zvon vačkou na 12V motoru (přes autorelé a cyklova�
 
 [![Build](https://github.com/fedurca/kaplicka/actions/workflows/build.yml/badge.svg)](https://github.com/fedurca/kaplicka/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![SemVer](https://img.shields.io/badge/semver-0.1.5-green.svg)](https://semver.org)
+[![SemVer](https://img.shields.io/badge/semver-0.1.6-green.svg)](https://semver.org)
 
 ## Cíl projektu
 
@@ -147,7 +147,7 @@ Pattern player (`src/pattern_player.c`) je neblokující stavový automat: wind-
 | Funkce | GPIO | Poznámka |
 | ------ | ---- | -------- |
 | REL1 (vačka / CH1) | 26 | REL2–REL6 = 27–31 |
-| Onboard RGB WS2812 | 0 | RGB_CTRL, boot R→G→B + cyklování |
+| Onboard RGB WS2812 | 36 | Waveshare demo: `pio_set_gpio_base(16)`, WRGB, R→G→B @ 500 ms |
 | I2S WS | 4 | Zapnout `KAPLICKA_ENABLE_I2S 1` po zapojení mic |
 | I2S SCLK | 1 | |
 | I2S DATA | 2 | Mono, SEL → GND |
@@ -214,9 +214,9 @@ Požadavky: `gcc-arm-none-eabi`, `cmake`, `ninja` (nebo Make). Viz [`BUILDING.md
 ### Flash a debug
 
 1. **BOOT + RESET** → zkopírovat `kaplicka.uf2` na disk `RPI-RP2`
-2. Po startu onboard RGB LED krátce blikne **R→G→B**, pak cykluje barvy
+2. Po startu onboard RGB LED krátce proběhne R→G→B, pak cykluje **R → G → B každých 500 ms**
 3. Připojit externí napájení relé (7–36 V) pro cvakání vačky
-4. Debug přes **USB CDC** (ne UART — GP0 je RGB LED):
+4. Debug přes **USB CDC**:
 
 ```bash
 ls /dev/cu.usbmodem*
